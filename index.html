@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17231f">
+<title>Operation: Short Sleeves</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#101713;--panel:#1a2520;--panel2:#223029;--ink:#f0f3ed;--muted:#a9b7ad;--line:#34443b;--accent:#c5d8a4;--accentInk:#182117;--warn:#e2bd83}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:720px;margin:auto;padding:18px 16px 42px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:800}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:8px 0 18px}h1{font-size:25px;line-height:1.08;margin:4px 0 6px;letter-spacing:-.04em}.sub{color:var(--muted);font-size:13px}.date{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:13px 0}.panel h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--panel2);border-radius:14px;padding:13px}.metric label{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:25px;letter-spacing:-.03em}.metric small{color:var(--muted);font-size:11px}.fieldrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 7px}.fieldrow label{font-weight:650}.number{width:112px;background:#101713;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px;font:inherit;text-align:right}.progress{height:8px;background:#0e1511;border-radius:20px;overflow:hidden;margin:8px 0 3px}.bar{height:100%;width:0;background:var(--accent);border-radius:20px;transition:width .2s}.hint{font-size:12px;color:var(--muted)}.check{display:flex;align-items:center;gap:11px;padding:12px 0;border-top:1px solid var(--line)}.check input{width:21px;height:21px;accent-color:var(--accent)}.check span{flex:1}.check small{display:block;color:var(--muted);font-size:12px}.btn{border:0;border-radius:12px;background:var(--accent);color:var(--accentInk);padding:12px 15px;font:700 14px system-ui;cursor:pointer}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#382823;color:#f2c5ae}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tabs{display:flex;gap:7px;margin:14px 0}.tab{flex:1;padding:10px 6px;border-radius:11px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-weight:650}.tab.active{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}.hidden{display:none!important}input,select{color-scheme:dark}input[type=date],input[type=text],input[type=number],select{background:#101713;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);font:inherit;max-width:100%}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}.formgrid input,.formgrid select{width:100%}.logitem{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:13px}.logitem span:last-child{color:var(--muted);text-align:right}.statline{display:flex;justify-content:space-between;padding:7px 0;color:var(--muted);font-size:13px}.statline b{color:var(--ink)}.notice{background:#263126;border:1px solid #485744;border-radius:12px;padding:11px;color:#dbe8d0;font-size:12px;margin-top:12px}footer{color:var(--muted);font-size:11px;text-align:center;margin:22px 8px}
+@media(min-width:600px){main{padding-top:28px}.metrics{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">WINTER CAMPAIGN · 2026–2027</div>
+  <div class="head"><div><h1>OPERATION:<br>SHORT SLEEVES</h1><div class="sub">Show up. Execute. Record. Improve.</div></div><div class="date" id="todayLabel"></div></div>
+  <div class="tabs">
+    <button class="tab active" data-tab="daily">Daily log</button>
+    <button class="tab" data-tab="strength">Strength</button>
+    <button class="tab" data-tab="history">History</button>
+  </div>
+
+  <section id="daily">
+    <div class="grid">
+      <div class="metric"><label>Protein</label><strong id="proteinMetric">0 g</strong><small>Target 170 g</small><div class="progress"><div class="bar" id="proteinBar"></div></div></div>
+      <div class="metric"><label>Water</label><strong id="waterMetric">0 L</strong><small>Target 3.0 L</small><div class="progress"><div class="bar" id="waterBar"></div></div></div>
+      <div class="metric"><label>Creatine</label><strong id="creatineMetric">Not yet</strong><small>Target 3–5 g</small></div>
+      <div class="metric"><label>Workout</label><strong id="workoutMetric">Not yet</strong><small>Log scheduled sessions</small></div>
+    </div>
+    <div class="panel">
+      <h2>Today's nutrition</h2>
+      <div class="fieldrow"><label for="protein">Protein consumed</label><input class="number" id="protein" type="number" min="0" max="500" step="1" inputmode="decimal" value="0"></div>
+      <div class="hint">Enter total grams consumed today.</div>
+      <div class="fieldrow"><label for="water">Water consumed</label><input class="number" id="water" type="number" min="0" max="15" step=".25" inputmode="decimal" value="0"></div>
+      <div class="hint">Enter liters. Other drinks can contribute to hydration, but this tracker records water.</div>
+      <div class="check"><input id="creatine" type="checkbox"><span>Creatine taken<small>Record your daily 3–5 g dose.</small></span></div>
+      <div class="check"><input id="workout" type="checkbox"><span>Workout completed<small>Check this only after completing the planned session.</small></span></div>
+      <div class="actions"><button class="btn" id="saveDay">Save today's log</button><button class="btn secondary" id="clearDay">Clear today's entries</button></div>
+      <div class="notice">Targets are starting points, not medical requirements. Adjust hydration for heat, sweat and activity. If you have a medical reason to limit fluids or protein, follow your clinician's guidance.</div>
+    </div>
+    <div class="panel">
+      <h2>Daily standard</h2>
+      <div class="statline"><span>Protein target reached</span><b id="proteinStatus">Not yet</b></div>
+      <div class="statline"><span>Water target reached</span><b id="waterStatus">Not yet</b></div>
+      <div class="statline"><span>Creatine logged</span><b id="creatineStatus">No</b></div>
+      <div class="statline"><span>Workout logged</span><b id="workoutStatus">No</b></div>
+      <div class="statline"><span>Daily commitments</span><b id="dailyScore">0 / 4</b></div>
+    </div>
+  </section>
+
+  <section id="strength" class="hidden">
+    <div class="panel">
+      <h2>Record a strength session</h2>
+      <div class="formgrid">
+        <label>Date<input id="liftDate" type="date"></label>
+        <label>Exercise<select id="exercise"><option>Dumbbell curl</option><option>Hammer curl</option><option>EZ-bar curl</option><option>Triceps pushdown</option><option>Overhead triceps extension</option><option>Bench press</option><option>Shoulder press</option><option>Other</option></select></label>
+        <label>Weight (lb)<input id="liftWeight" type="number" min="0" step="2.5" placeholder="e.g. 40"></label>
+        <label>Sets<input id="liftSets" type="number" min="1" max="20" value="3"></label>
+        <label>Reps per set<input id="liftReps" type="text" placeholder="e.g. 10, 10, 8"></label>
+        <label>Notes<input id="liftNotes" type="text" placeholder="Form, effort, etc."></label>
+      </div>
+      <div class="actions"><button class="btn" id="saveLift">Save strength entry</button></div>
+    </div>
+    <div class="panel"><h2>Recent strength entries</h2><div id="liftList" class="hint">No entries yet.</div></div>
+  </section>
+
+  <section id="history" class="hidden">
+    <div class="panel">
+      <h2>Consistency overview</h2>
+      <div class="grid">
+        <div class="metric"><label>Days logged</label><strong id="daysLogged">0</strong></div>
+        <div class="metric"><label>Workouts</label><strong id="workoutsDone">0</strong></div>
+        <div class="metric"><label>Protein target days</label><strong id="proteinDays">0</strong></div>
+        <div class="metric"><label>Creatine days</label><strong id="creatineDays">0</strong></div>
+      </div>
+    </div>
+    <div class="panel"><h2>Daily history</h2><div id="historyList" class="hint">Your saved days will appear here.</div></div>
+    <div class="panel">
+      <h2>Your data</h2>
+      <div class="hint">Records are stored on this device in this browser. Export a backup regularly, especially before changing phones or clearing browser data.</div>
+      <div class="actions"><button class="btn secondary" id="exportData">Export backup (JSON)</button><button class="btn secondary" id="exportCsv">Export daily CSV</button><button class="btn danger" id="importButton">Import backup</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+    </div>
+  </section>
+  <footer>Consistency over perfection. One missed day does not erase the work.</footer>
+</main>
+<script>
+const KEY='operationShortSleeves_v1';
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const blank=()=>({protein:0,water:0,creatine:false,workout:false});
+let db=JSON.parse(localStorage.getItem(KEY)||'{"days":{},"lifts":[]}');
+if(!db.days)db.days={}; if(!db.lifts)db.lifts=[];
+let selectedDate=today();
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function getDay(date){return {...blank(),...(db.days[date]||{})}}
+function renderDay(){
+ const d=getDay(selectedDate);
+ $('todayLabel').textContent=new Date(selectedDate+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+ $('protein').value=d.protein;$('water').value=d.water;$('creatine').checked=d.creatine;$('workout').checked=d.workout;
+ $('proteinMetric').textContent=`${d.protein} g`;$('waterMetric').textContent=`${Number(d.water).toFixed(2).replace(/0+$/,'').replace(/\.$/,'')} L`;
+ $('creatineMetric').textContent=d.creatine?'Logged':'Not yet';$('workoutMetric').textContent=d.workout?'Done':'Not yet';
+ $('proteinBar').style.width=Math.min(100,d.protein/170*100)+'%';$('waterBar').style.width=Math.min(100,d.water/3*100)+'%';
+ const p=d.protein>=170,w=d.water>=3,c=d.creatine,t=d.workout;
+ $('proteinStatus').textContent=p?'Reached':'Not yet';$('waterStatus').textContent=w?'Reached':'Not yet';$('creatineStatus').textContent=c?'Yes':'No';$('workoutStatus').textContent=t?'Yes':'No';
+ $('dailyScore').textContent=`${[p,w,c,t].filter(Boolean).length} / 4`;
+}
+function saveDay(){const p=Math.max(0,Number($('protein').value)||0),w=Math.max(0,Number($('water').value)||0);db.days[selectedDate]={protein:p,water:w,creatine:$('creatine').checked,workout:$('workout').checked};persist();renderDay();renderHistory()}
+$('saveDay').onclick=saveDay;
+$('clearDay').onclick=()=>{if(confirm("Clear today's entries?")){db.days[selectedDate]=blank();persist();renderDay();renderHistory()}};
+['protein','water','creatine','workout'].forEach(id=>$(id).addEventListener('change',()=>{db.days[selectedDate]={...getDay(selectedDate),protein:Math.max(0,Number($('protein').value)||0),water:Math.max(0,Number($('water').value)||0),creatine:$('creatine').checked,workout:$('workout').checked};persist();renderDay();renderHistory()}));
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['daily','strength','history'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='strength')renderLifts();if(b.dataset.tab==='history')renderHistory()});
+$('liftDate').value=today();
+$('saveLift').onclick=()=>{const entry={date:$('liftDate').value||today(),exercise:$('exercise').value,weight:Number($('liftWeight').value)||0,sets:Number($('liftSets').value)||0,reps:$('liftReps').value.trim(),notes:$('liftNotes').value.trim()};if(!entry.weight||!entry.reps){alert('Enter weight and reps before saving.');return}db.lifts.unshift(entry);persist();$('liftWeight').value='';$('liftReps').value='';$('liftNotes').value='';renderLifts();};
+function renderLifts(){const el=$('liftList');el.innerHTML='';if(!db.lifts.length){el.textContent='No entries yet.';return}db.lifts.slice(0,30).forEach(x=>{const d=document.createElement('div');d.className='logitem';const a=document.createElement('span'),b=document.createElement('span');a.textContent=`${x.exercise} · ${x.weight} lb`;b.textContent=`${x.date} · ${x.sets} sets × ${x.reps}`;d.append(a,b);el.append(d)})}
+function renderHistory(){const vals=Object.entries(db.days).sort((a,b)=>b[0].localeCompare(a[0]));$('daysLogged').textContent=vals.length;$('workoutsDone').textContent=vals.filter(x=>x[1].workout).length;$('proteinDays').textContent=vals.filter(x=>x[1].protein>=170).length;$('creatineDays').textContent=vals.filter(x=>x[1].creatine).length;const el=$('historyList');el.innerHTML='';if(!vals.length){el.textContent='Your saved days will appear here.';return}vals.slice(0,60).forEach(([date,d])=>{const row=document.createElement('div');row.className='logitem';const a=document.createElement('span'),b=document.createElement('span');a.textContent=new Date(date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});b.textContent=`${d.protein}g protein · ${d.water}L water · ${d.creatine?'Creatine':'—'} · ${d.workout?'Workout':'Rest'}`;row.append(a,b);el.append(row)})}
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('exportData').onclick=()=>download('short-sleeves-backup.json',JSON.stringify(db,null,2),'application/json');
+$('exportCsv').onclick=()=>{const rows=[['date','protein_g','water_l','creatine','workout'],...Object.entries(db.days).sort().map(([k,v])=>[k,v.protein,v.water,v.creatine,v.workout])];download('short-sleeves-daily.csv',rows.map(r=>r.join(',')).join('\n'),'text/csv')};
+$('importButton').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj.days||!obj.lifts)throw Error();if(confirm('Import this backup and replace the data currently on this device?')){db=obj;persist();renderDay();renderHistory();renderLifts();alert('Backup imported.')}}catch(err){alert('That file does not look like a valid Short Sleeves backup.')}e.target.value=''};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+renderDay();renderHistory();
+</script>
+</body></html>
